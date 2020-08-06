@@ -1,8 +1,8 @@
-# The Chi Language Specification
+# The Elgin Language Specification
 
 ## Introduction
 
-This document is the home of the official Chi language specification. The ultimate goal of the document (when it is complete) will be to fully document every aspect of the Chi language for reference. This document is not a tutorial, rather it is a detailed enumeration of each feature of the language and how it functions.
+This document is the home of the official Elgin language specification. The ultimate goal of the document (when it is complete) will be to fully document every aspect of the Elgin language for future reference. This document is not a tutorial, rather it is a detailed enumeration of each feature of the language and how it functions.
 
 ## Hello World
 
