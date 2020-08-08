@@ -27,7 +27,7 @@
       * [for](#for)
       * [if](#if)
       * [use](#use)
-      * [Functions](#functions)
+      * [Procedures](#procedures)
       * [Union Types](#union-types)
       * [Casting](#casting)
          * [Type Coercion](#type-coercion)
@@ -39,8 +39,6 @@
       * [Memory Management](#memory-management)
          * [Allocators](#allocators)
       * [Build System](#build-system)
-
-<!-- Added by: jch, at: Fri 07 Aug 2020 08:57:10 PM EDT -->
 
 <!--te-->
 
@@ -183,6 +181,8 @@ Arrays are numbered sequences of values of a certain type. They have a fixed siz
 
 An array's type is specified as `T[n]`, where `T` is the type of the elements and `n` is the number of items. For example, a ten element array of `i8`s would be of type `i8[10]`. 
 
+Array elements can be accessed using square brackets: `x[0]` for example.
+
 ## Pointers
 
 ## Structs
@@ -195,9 +195,38 @@ An array's type is specified as `T[n]`, where `T` is the type of the elements an
 
 ## if
 
+`If` statements are used to select options based on the output of a boolean comparison or logic operation. The syntax of the `if` statement should be familiar to anyone who has used a C-like programming language before, except the braces are mandatory and parentheses are optional. In addition to the traditional `if` and `else`, there is also an `elif` to make chains of `if`s more readable. Here is a simple example:
+
+```
+use std.io
+
+proc main() {
+    var input = io.in.readLn()
+    var num = input.parse()
+
+    if num < 10 {
+        io.out.writeLn("Num is less than 10!")
+    } elif num > 10 and num < 100 {
+        io.out.writeLn("Num is between 10 and 100!")
+    } else {
+        io.out.writeLn("Num is more than 100!")
+    }
+}
+```
+
 ## use
 
-## Functions
+The `use` statement is used to access other modules or objects from your code, both third party libraries and your own creations. In its simplest form, `use` is followed by a specification of the path to look for the module. Module paths take two forms: standard and relative. Standard paths are based on the library search path `$ELGIN_PATH/lib` (which defaults to `~/.elgin/lib`), whereas relative paths are based on the root of the current project directory. Paths correspond exactly to folder structure, but with slashes replaced with periods. For instance, the module `std.io` is located at `~/.elgin/lib/std/io.eln`. You can also import any declarations in modules by treating them as part of the path. To make a path relative, begin the path with a leading period. Here are some sample module `use`s:
+
+```
+use std.io # io.eln in $ELGIN_PATH/lib/std
+
+use std.path.combine # the combine() proc in $ELGIN_PATH/lib/std/path
+
+use .mod1 # mod1.eln in the current project directory
+```
+
+## Procedures
 
 ## Union Types
 
