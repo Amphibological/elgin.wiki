@@ -25,9 +25,9 @@ Comments begin with `#` and go to the end of the line. There are also documentat
 
 There are a number of primitive types which are commonly used. Numeric types consist of a single letter to indicate the type of numeral, followed by a bit width (commonly 8, 16, 32, 64, or 128, although arbitrary bit widths are supported for non-floating point numeric types). Here are the available numeric types:
 
-- Integers (signed): i8, i16, i32, i64, i128, iX where X is an arbitrary bit width no more than 65,535
-- Naturals (unsigned): n8, n16, n32, n64, n128, nX where X is an arbitrary bit width no more than 65,535
-- Floats: f32, f64, f128
+- Integers (signed): `i8`, `i16`, `i32`, `i64`, `i128`, `iX` where `X` is an arbitrary bit width no more than 65,535
+- Naturals (unsigned): `n8`, `n16`, `n32`, `n64`, `n128`, `nX` where `X` is an arbitrary bit width no more than 65,535
+- Floats: `f32`, `f64`, `f128`
 
 There is one primitive string type, `str`, which is a `const`, null-terminated, string of ASCII characters. Because it is `const`, it is an error to use it in a non-`const` environment (i.e. assign it to a variable). If a more flexible, mutable string type is needed, one is provided in the `std.string` module of the standard library.
 
