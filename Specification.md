@@ -24,10 +24,13 @@
       * [Structs](#structs)
       * [Enums](#enums)
       * [while](#while)
+      * [loop](#loop)
       * [for](#for)
       * [if](#if)
+      * [switch](#switch)
       * [use](#use)
       * [Procedures](#procedures)
+         * [return](#return)
       * [Union Types](#union-types)
       * [Casting](#casting)
          * [Type Coercion](#type-coercion)
@@ -39,6 +42,8 @@
       * [Memory Management](#memory-management)
          * [Allocators](#allocators)
       * [Build System](#build-system)
+
+<!-- Added by: jch, at: Mon 10 Aug 2020 09:42:30 PM EDT -->
 
 <!--te-->
 
@@ -191,6 +196,30 @@ Array elements can be accessed using square brackets: `x[0]` for example.
 
 ## while
 
+`While` statements are used to create conditional looping constructs. The syntax of the `while` statement should be familiar to programmers of C-like programming languages, expect the braces are mandatory and parentheses are optional. In all other respects the `while` statement behaves essentially as expected. Here is a straightforward sample:
+
+```
+use std.io.out
+
+var i = 0
+while i <= 10 {
+    out.writeFmt("{}", i)
+    i += 1
+}
+```
+
+## loop
+
+The `loop` statement is extremely simple syntactic sugar for an infinite loop (`while true`). It is useful for creating loops where the end condition is unknown, complex, or nonexistent. Here is a useless example which prints `"Hi!"` forever:
+
+```
+use std.io.out
+
+loop {
+    out.writeLn("Hi!")    
+}
+```
+
 ## for
 
 ## if
@@ -214,6 +243,8 @@ proc main() {
 }
 ```
 
+## switch
+
 ## use
 
 The `use` statement is used to access other modules or objects from your code, both third party libraries and your own creations. In its simplest form, `use` is followed by a specification of the path to look for the module. Module paths take two forms: standard and relative. Standard paths are based on the library search path `$ELGIN_PATH/lib` (which defaults to `~/.elgin/lib`), whereas relative paths are based on the root of the current project directory. Paths correspond exactly to folder structure, but with slashes replaced with periods. For instance, the module `std.io` is located at `~/.elgin/lib/std/io.eln`. You can also import any declarations in modules by treating them as part of the path. To make a path relative, begin the path with a leading period. Here are some sample module `use`s:
@@ -227,6 +258,28 @@ use .mod1 # mod1.eln in the current project directory
 ```
 
 ## Procedures
+
+Procedures are the same as functions in other languages. A procedure is declared with the keyword `proc`, which is followed by a name, list of arguments, and finally a return type. If no return type is specified, no value can be returned. Type annotations are mandatory in the argument list. If there is a procedure body, it follows enclosed in curly braces. Alternatively, if there is no body provided, the `proc` statement instead declares the existence of a procedure elsewhere (useful for certain aspects of FFI).
+
+Unlike C, function declarations are handled in a seperate compiler pass prior to the bodies, so forward declarations are unnecessary, even for recursive functions.
+
+Here is a simple procedure which computes the factorial of its parameter in a recursive fashion:
+
+```
+proc factorial(n: i64): i64 {
+    if n == 0 {
+        return 1
+    } else {
+        return n * factorial(n - 1)
+    }
+}
+```
+
+The final expression in a procedure is implicitly returned. If returning early is required, or for more explicitness, the `return` keyword can be used.
+
+### return
+
+The `return` keyword is used to halt execution of a function and optionally return a value. `Return` can either take an expression after it, in which case the value of that expression is returned to the callee, or it can appear alone, in which case it simply passes execution back to the callee with no value.
 
 ## Union Types
 
