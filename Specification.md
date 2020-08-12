@@ -21,7 +21,11 @@
          * [Comparison Operators](#comparison-operators)
       * [Arrays](#arrays)
       * [Pointers](#pointers)
+      * [Type Aliases](#type-aliases)
       * [Structs](#structs)
+         * [Stuct Initialization Syntax](#stuct-initialization-syntax)
+         * [Field Access](#field-access)
+         * [Methods of Structs](#methods-of-structs)
       * [Enums](#enums)
       * [while](#while)
       * [loop](#loop)
@@ -43,7 +47,7 @@
          * [Allocators](#allocators)
       * [Build System](#build-system)
 
-<!-- Added by: jch, at: Mon 10 Aug 2020 09:42:30 PM EDT -->
+<!-- Added by: jch, at: Tue 11 Aug 2020 08:23:51 PM EDT -->
 
 <!--te-->
 
@@ -57,6 +61,7 @@ Here is a simple Hello World program in Elgin:
 
 ```
 use std.io
+
 proc main() {
     io.out.writeLn("Hello world!") 
 }
@@ -184,13 +189,96 @@ Below is the table of all operators in the language. Unlike many other languages
 
 Arrays are numbered sequences of values of a certain type. They have a fixed size which is part of the type of the array, and must be compile time known. Arrays cannot be resized and elements cannot be inserted or removed. If this sort of dynamic data structure is needed, explore the options in the `std.collections` module of the standard library.
 
-An array's type is specified as `T[n]`, where `T` is the type of the elements and `n` is the number of items. For example, a ten element array of `i8`s would be of type `i8[10]`. 
+An array's type is specified as `[n]T`, where `T` is the type of the elements and `n` is the number of items. For example, a ten element array of `i8`s would be of type `[10]i8`. 
 
 Array elements can be accessed using square brackets: `x[0]` for example.
 
 ## Pointers
 
+## Type Aliases
+
+Type aliases allow you to create user-defined aliases for existing types. These are transparent aliases, meaning there is no distinction between the defined alias and the additional type. Type aliases get resolved to their underlying types at compile time just like constants. Type aliases are created with the keyword `type`, followed by syntax resembling a `var` statement but dealing with types. It is conventional that user defined types begin with an uppercase letter. Here is a simple `type` declaration that creates a type alias for `n16` called `Age`:
+
+```
+type Age = n16
+```
+
+Type aliases can be used to improve the readability of a program, especially in cases where a complex type is used over and over. As they are resolved at compile time, they have zero runtime overhead.
+
 ## Structs
+
+`Struct`s will be familiar to anyone coming from another C-like programming language. `Struct`s are user-defined compound datatypes which contain fields of other types. `Struct` fields are accessed using the dot (`.`) operator. A typical `struct` declaration looks like this (for a simple 2D Point):
+
+```
+struct {
+    x: f64
+    y: f64
+}
+
+# or on one line
+struct { x: f64, y: f64 }
+```
+
+Unlike other C languages, you will notice that this definition has no name given to it. This is because unlike some other languages, this `struct` declaration is simply a type, i.e. it occupies the same syntactic slot as the identifier `i32`. You can technically use it as such (although this is unreadable and not recommended):
+
+```
+proc distance_between(p1: struct { x: f64, y: f64 }, p2: struct { x: f64, y: f64 }) {
+    # implementation here
+}
+
+```
+
+As this is completely impractical for most uses of `struct`s, `struct`s are almost always used in conjunction with a type alias. Here is the above Point declaration as it would actually appear in a program:
+
+```
+type Point = struct {
+    x: f64
+    y: f64
+}
+
+proc distance_between(p1: Point, p2: Point) {
+    # implementation here
+}
+```
+
+### Stuct Initialization Syntax
+
+Once a `struct` is defined, new instances of it can be created with the shorthand `struct` initialization syntax:
+
+```
+var p1: Point = { .x = 10, .y = 40 }
+
+# or multiline, with no commas
+var p2: Point = {
+    .x = 10
+    .y = 100
+}
+
+```
+
+It is an error if not all fields are assigned a value. Type annotations must also always be used with this syntax, as the compiler cannot infer the `struct` type automatically.
+
+### Field Access
+
+As in most programming languages, fields of `struct`s are accessed with the dot operator (`struct.field`). This operator also applies auto-indirection, dereferencing pointers as many levels as neccessary until the struct can be accessed. This removes the need for a special syntax for accessing fields of `struct` pointers, such as C's `->` operator.
+
+### Methods of Structs
+
+Unlike other modern programming languages like Rust, there is no `impl` block or similar which allows you to define methods on `struct`s in an object-oriented manner. However, thanks to UFCS, it is possible to define procedures which are syntactically identical to conventional method access. UFCS (or Uniform Function Call Syntax) is a feature which removes the distinction between methods and functions (or procedures) by allowing the dot syntax to be used for any function. That is, the following two procedure calls are identical.
+
+```
+foo(bar, baz)
+
+bar.foo(baz)
+```
+
+This means that defining "methods" on `struct`s is as simple as defining a function which takes a (pointer to a) `struct` as its first parameter, for example:
+
+```
+proc transform(p: *Point, x: f64, y: f64) {
+    # implementation here
+}
+```
 
 ## Enums
 
